@@ -13,8 +13,12 @@ class PetController {
   }
 
   async create(req, res) {
-    const pet = await petService.create(req.body);
-    return sendSuccess(res, { statusCode: 201, message: 'Pet criado com sucesso.', data: pet });
+    try{
+      const pet = await petService.create(req.body);
+      return sendSuccess(res, { statusCode: 201, message: 'Pet criado com sucesso.', data: pet });
+    }catch(e){
+      return console.log("Erro", e);
+    }
   }
 
   async update(req, res) {
