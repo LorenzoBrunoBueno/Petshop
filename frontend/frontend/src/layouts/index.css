@@ -1,0 +1,54 @@
+aside{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    position: absolute;
+    right: 0;
+    top: 0;
+}
+
+aside button{
+    height:  80px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    outline: 0;
+    background-color: rgba(112, 179, 255, 0.425);
+    box-shadow: 2px 2px 4px #9e9e9e6c;
+    border-radius: 0 0 0 10px;
+}
+
+.closedSideMenu{
+
+}
+
+.openSideMenu{
+ 
+}
+
+nav{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 70px;
+    min-width: 70px;
+    border-top: 0;
+    border-bottom-left-radius: 12px;
+    box-shadow: 2px 2px 4px #b6b6b6;
+    border-bottom-right-radius: 12px;
+}
+
+.navItem{
+    padding: 10px;
+    box-shadow: 2px 2px 4px #b6b6b6;
+    transition: 0.25s ease-in-out;
+}
+
+.navItem:hover{
+    transform: scale(1.07);
+    cursor: pointer;
+}
+
+.iconMenu{
+    color: #212121;
+}

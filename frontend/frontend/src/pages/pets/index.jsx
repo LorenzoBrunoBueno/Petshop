@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { ownerService, petService } from "../../services/resourcesService";
+import MainLayout from '../../layouts/mainLayout';
 import '../../styles/registerPage.css';
 
 
@@ -13,6 +14,9 @@ const emptyForm = {
     notes: '',
     ownerId: ''
 }
+
+const ProgressButton = "buttonProgress"
+const RegressButton = "buttonRegress"
 
 export default function PetsPage(){
     const [pets, setPets] = useState([]);
@@ -205,6 +209,7 @@ export default function PetsPage(){
 
     return (
         <div>
+            <MainLayout/>
             <h1 className="title">Pets</h1>
             {}<p>Cadastre e acompanhe os animais atendidos pelo petshop!</p>
             {message && <p>{message}</p>}
@@ -243,7 +248,14 @@ export default function PetsPage(){
                     <label>Nota</label>
                     <input name="notes" value={form.notes} onChange={handleChangeEvent}/>
                 </div>
-                <button type="submit">Fazer</button>
+                <button className={ProgressButton} type="submit">{editingPet ? "Editar Pet" : "Cadastrar Pet"}</button>
+
+                {editingPet && (
+                    <button className={RegressButton} type="button" onClick={clearForm}>
+                        Cancelar
+                    </button>
+                )}
+
             </form>
 
 
@@ -287,9 +299,9 @@ export default function PetsPage(){
                                 <td>{getSizeText(pet.size)}</td>
                                 <td>{pet.owner?.name || "-"}</td>
                                 <td>
-                                    <button onClick={() => handleDetails(pet)}>Detalhes</button>
-                                    <button onClick={() => handleEdit(pet)}>Editar</button>
-                                    <button onClick={() => handleDelete(pet)}>Excluir</button>
+                                    <button className={ProgressButton} onClick={() => handleDetails(pet)}>Detalhes</button>
+                                    <button className={ProgressButton} onClick={() => handleEdit(pet)}>Editar</button>
+                                    <button className={RegressButton} onClick={() => handleDelete(pet)}>Excluir</button>
                                 </td>
                             </tr>
                         ))}
@@ -310,7 +322,7 @@ export default function PetsPage(){
                     <p><strong>Peso:</strong> {detailPet.weight} kg</p>
                     <p><strong>Observações:</strong> {detailPet.notes || "Sem observações"}</p>
 
-                    <button onClick={() => setDetailPet(null)}>
+                    <button className={RegressButton} onClick={() => setDetailPet(null)}>
                         Fechar Detalhes
                     </button>
                 </div>

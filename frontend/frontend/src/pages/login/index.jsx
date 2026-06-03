@@ -31,12 +31,12 @@ export default function Login(){
     return(
         <div className="login-page">
             <form onSubmit={handleSubmit}>
-                <h1>Login</h1>
+                <h1 className="title">Login</h1>
                 <input type="email" placeholder="E-mail" value={email} onChange={(e)=> setEmail(e.target.value)}/>
                 <input type="password" placeholder="Senha" value={password} onChange={(e)=> setPassword(e.target.value)}/>
 
                 {error && <p>{error}</p>}
-                <button type="submit" disabled={loading}>{loading ? 'entrando...': "Entrar"}</button>
+                <button className="buttonProgress" type="submit" disabled={loading}>{loading ? 'entrando...': "Entrar"}</button>
             </form>
         </div>
     )

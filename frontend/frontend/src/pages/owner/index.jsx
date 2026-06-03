@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { ownerService } from "../../services/resourcesService.jsx";
 import '../../styles/registerPage.css';
+import MainLayout from '../../layouts/mainLayout';
+
 
 const emptyForm = {
     name: '',
@@ -9,6 +11,9 @@ const emptyForm = {
     email: '',
     address: ''
 };
+
+const ProgressButton = "buttonProgress";
+const RegressButton = "buttonRegress";
     
 export default function OwnersPage(){
     const [owners, setOwners] = useState([]);
@@ -128,6 +133,7 @@ export default function OwnersPage(){
 
     return (
         <div>
+            <MainLayout/>
             <h1 className="title">Donos</h1>
             <p>Gerencie os responsáveis pelos pets cadastrados.</p>
             
@@ -137,7 +143,7 @@ export default function OwnersPage(){
 
             {/* Formularios */}
 
-            <h2>{editingOwner ? "Editar Dono" : "Cadastrar Dono"}</h2>
+            <h2 className="title">{editingOwner ? "Editar Dono" : "Cadastrar Dono"}</h2>
 
             <form onSubmit={handleSubmit}>
                 <div>
@@ -167,18 +173,18 @@ export default function OwnersPage(){
                 
                 <br />
 
-                <button type="submit">
+                <button className={ProgressButton} type="submit">
                     {editingOwner ? 'Salvar Alterações' : "Cadastrar Dono"}
                 </button>
 
                 {editingOwner && (
-                    <button type="button" onClick={clearForm}>
+                    <button className={RegressButton} type="button" onClick={clearForm}>
                         Cancelar
                     </button>
                 )}
             </form>
 
-            <h2>Lista de Donos</h2>
+            <h2 className="title">Lista de Donos</h2>
             
             <input className="inputFilter" placeholder="Buscar por nome, documento, telefone ou email" value={search} onChange={(event) => setSearch(event.target.value)} />
             
@@ -208,9 +214,9 @@ export default function OwnersPage(){
                                 <td>{owner.phone}</td>
                                 <td>{owner.email}</td>
                                 <td>
-                                    <button onClick={() => setDetailOwner(owner)}>Detalhes</button>
-                                    <button onClick={() => handleEdit(owner)}>Editar</button>
-                                    <button onClick={() => handleDelete(owner)}>Excluir</button>
+                                    <button className={ProgressButton} onClick={() => setDetailOwner(owner)}>Detalhes</button>
+                                    <button className={ProgressButton} onClick={() => handleEdit(owner)}>Editar</button>
+                                    <button className={RegressButton} onClick={() => handleDelete(owner)}>Excluir</button>
                                 </td>
                             </tr>
                         ))}
@@ -242,7 +248,7 @@ export default function OwnersPage(){
                         <p>Nenhum pet vinculado!</p>
                     )}
 
-                    <button onClick={() => setDetailOwner(null)}>
+                    <button className={RegressButton} onClick={() => setDetailOwner(null)}>
                         Fechar Detalhes
                     </button>
                 </div>

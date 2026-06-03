@@ -1,0 +1,14 @@
+.sectionContainer{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 20px;
+}
+
+.sectionList{
+    width: 40%;
+}
+
+table{
+    width: 100%;
+}
